@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0f1b24;
+  --deep: #0b3c5d;
+  --signal: #1fb6c9;
+  --alert: #f2a541;
+  --mist: #eef4f7;
+  --white: #ffffff;
+  --focus: var(--deep);
+  --header-h: 4rem;
+  --callbar-h: 3.5rem;
+}
+
+@theme {
+  --color-ink: #0f1b24;
+  --color-deep: #0b3c5d;
+  --color-signal: #1fb6c9;
+  --color-alert: #f2a541;
+  --color-alert-hover: #f7b75f;
+  --color-alert-tint: #fff5e6;
+  --color-mist: #eef4f7;
+  --color-muted: #3d5363;
+  --color-line: #d5e2ea;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(15 27 36 / 0.06), 0 6px 20px -8px rgb(15 27 36 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(15 27 36 / 0.06), 0 14px 32px -12px rgb(11 60 93 / 0.28);
+
+  --animate-scan: scan 7s linear infinite;
+  --animate-sweep: sweep 9s linear infinite;
+
+  @keyframes scan {
+    0% { transform: translateY(-10%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(1100%); opacity: 0; }
+  }
+  @keyframes sweep {
+    to { transform: rotate(360deg); }
+  }
+}
+
+@media (min-width: 768px) {
+  :root { --header-h: 4.5rem; }
+}
+
+@layer base {
+  /* 17px base on phones, 18px from tablet up; rem-based utilities scale with it. */
+  html {
+    font-size: 106.25%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (min-width: 768px) {
+    html { font-size: 112.5%; }
+  }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  [id] { scroll-margin-top: calc(var(--header-h) + 1.25rem); }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .on-dark { --focus: var(--signal); }
+  .on-alert { --focus: var(--ink); }
+}
+
+@layer components {
+  .measure { max-width: 72ch; }
+
+  /* Vertical rhythm for rendered Markdown. */
+  .flow > * + * { margin-top: 1.15rem; }
+  .flow > * + .flow-lg,
+  .flow > .flow-lg + * { margin-top: 2rem; }
+
+  /* Hero "instrument" grid lines */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .grid-lines-ink {
+    background-image:
+      linear-gradient(to right, rgb(15 27 36 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 27 36 / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* Responsive table: real table on desktop, stacked cards on phones. */
+@media (max-width: 767.98px) {
+  .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; }
+  .rtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rtable tr {
+    background: var(--white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1rem 1.125rem;
+  }
+  .rtable tr + tr { margin-top: 0.875rem; }
+  .rtable td { padding: 0.3rem 0; border: 0; }
+  .rtable td:first-child {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.075rem;
+    color: var(--deep);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .rtable td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .motion-hide { display: none !important; }
+}
