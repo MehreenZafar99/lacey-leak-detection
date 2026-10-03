@@ -1,5 +1,5 @@
 import { ArrowDown, MapPin, Phone } from "lucide-react";
-import type { Heading, RootContent } from "mdast";
+import type { Heading, Paragraph, RootContent } from "mdast";
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { CallButton } from "./CallButton";
@@ -7,7 +7,7 @@ import { ScanBackdrop } from "./ScanBackdrop";
 import { Blocks } from "./markdown/Blocks";
 import { Inline } from "./markdown/Inline";
 import type { Crumb } from "@/lib/content";
-import { asCallLine, asHeadingCall, headingId, plainText } from "@/lib/mdast";
+import { asCallLine, asHeadingCall, headingId } from "@/lib/mdast";
 import { CALL_LABEL, PHONE_TOKEN, SITE, TEL_HREF } from "@/lib/site";
 
 interface HeroProps {
@@ -39,6 +39,26 @@ export function Hero({
   const sub = first?.type === "paragraph" && !asCallLine(first) ? first : null;
   const remaining = sub ? rest : intro;
   const hasCall = JSON.stringify(intro).includes(PHONE_TOKEN);
+  const callNode = alert
+    ? undefined
+    : remaining.find((n): n is Paragraph => n.type === "paragraph" && !!asCallLine(n));
+  const callLabel = callNode ? asCallLine(callNode)?.label : undefined;
+  const showCall = !alert && (!!callNode || !hasCall);
+  const actions =
+    showCall || secondary ? (
+      <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
+        {showCall && <CallButton size={size === "home" ? "xl" : "lg"} label={callLabel} />}
+        {secondary && (
+          <a
+            href={secondary.href}
+            className="inline-flex min-h-14 items-center gap-2 rounded-full border-2 border-signal px-6 text-lg font-semibold text-white transition-colors hover:bg-signal hover:text-ink"
+          >
+            {secondary.label}
+            <ArrowDown aria-hidden="true" className="h-5 w-5" />
+          </a>
+        )}
+      </div>
+    ) : null;
 
   return (
     <section
@@ -76,26 +96,15 @@ export function Hero({
                 <Inline nodes={sub.children} tone={tone} />
               </p>
             )}
-            {remaining.map((node, i) => (
-              <HeroNode key={i} node={node} pageUrl={pageUrl} alert={alert} size={size} />
-            ))}
-            {!hasCall && !alert && (
-              <div className="mt-8">
-                <CallButton size="lg" />
-              </div>
-            )}
-            {secondary && (
-              <a
-                href={secondary.href}
-                className="mt-4 inline-flex min-h-14 items-center gap-2 rounded-full border-2 border-signal px-6 text-lg font-semibold text-white transition-colors hover:bg-signal hover:text-ink"
-              >
-                {secondary.label}
-                <ArrowDown aria-hidden="true" className="h-5 w-5" />
-              </a>
-            )}
+            {remaining
+              .filter((node) => node !== callNode)
+              .map((node, i) => (
+                <HeroNode key={i} node={node} pageUrl={pageUrl} alert={alert} />
+              ))}
           </div>
           {aside}
         </div>
+        {actions}
       </div>
     </section>
   );
@@ -105,25 +114,13 @@ function HeroNode({
   node,
   pageUrl,
   alert,
-  size,
 }: {
   node: RootContent;
   pageUrl: string;
   alert: boolean;
-  size: "home" | "page";
 }) {
   const tone = alert ? "light" : "dark";
   if (node.type === "paragraph") {
-    const call = asCallLine(node);
-    if (call && !alert) {
-      const after = plainText(call.after);
-      return (
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <CallButton size={size === "home" ? "xl" : "lg"} label={call.label} />
-          {after && <p className="max-w-xs text-white/80">{after}</p>}
-        </div>
-      );
-    }
     return (
       <p className={`measure mt-5 ${alert ? "text-ink/90" : "text-white/85"}`}>
         <Inline nodes={node.children} tone={tone} />

@@ -17,6 +17,7 @@ import {
   asLead,
   asLinkList,
   asQa,
+  asSplitCall,
   headingId,
   headingLink,
   isHeading,
@@ -98,6 +99,20 @@ export function Blocks({ nodes, ctx }: { nodes: RootContent[]; ctx: RenderCtx })
                 <Inline nodes={trimLead(call.after)} tone={ctx.tone} />
               </p>
             )}
+          </div>,
+        );
+        i++;
+        continue;
+      }
+
+      const split = ctx.legal ? null : asSplitCall(node);
+      if (split) {
+        const color = ctx.tone === "dark" ? "text-white" : "text-ink";
+        out.push(
+          <div key={key} className={`flex flex-col items-center gap-4 pt-2 text-center text-lg ${color}`}>
+            <p className="font-medium">{split.lead}</p>
+            <CallButton size="lg" label={split.label} variant={ctx.inCallout ? "ink" : "alert"} />
+            <p>{split.after}</p>
           </div>,
         );
         i++;

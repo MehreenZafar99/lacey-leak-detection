@@ -9,7 +9,7 @@ import { asCallLine, asHeadingCall, headingId, plainText } from "@/lib/mdast";
 export function CallBand({ nodes }: { nodes: RootContent[] }) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-ink text-white">
-      <ScanBackdrop id="band" scanLine={false} />
+      <ScanBackdrop id="band" />
       <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-6 md:py-24">
         {nodes.map((node, i) => {
           if (node.type === "heading") {

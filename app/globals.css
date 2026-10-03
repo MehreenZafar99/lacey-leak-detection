@@ -29,19 +29,6 @@
   --radius-card: 0.875rem;
   --shadow-card: 0 1px 2px rgb(15 27 36 / 0.06), 0 6px 20px -8px rgb(15 27 36 / 0.14);
   --shadow-lift: 0 2px 4px rgb(15 27 36 / 0.06), 0 14px 32px -12px rgb(11 60 93 / 0.28);
-
-  --animate-scan: scan 7s linear infinite;
-  --animate-sweep: sweep 9s linear infinite;
-
-  @keyframes scan {
-    0% { transform: translateY(-10%); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(1100%); opacity: 0; }
-  }
-  @keyframes sweep {
-    to { transform: rotate(360deg); }
-  }
 }
 
 @media (min-width: 768px) {
@@ -152,5 +139,4 @@ details > summary::-webkit-details-marker { display: none; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .motion-hide { display: none !important; }
 }

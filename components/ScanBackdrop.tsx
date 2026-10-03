@@ -1,13 +1,11 @@
-/** Decorative radar rings, grid and a slow scan line for dark hero and band backgrounds. */
+/** Static decorative radar rings and grid for dark hero and band backgrounds. */
 export function ScanBackdrop({
   id,
   tone = "dark",
-  scanLine = true,
 }: {
   /** Unique per page; used for the SVG gradient id. */
   id: string;
   tone?: "dark" | "alert";
-  scanLine?: boolean;
 }) {
   const gradientId = `sweep-${id}`;
   const stroke = tone === "alert" ? "#0F1B24" : "#1FB6C9";
@@ -32,19 +30,12 @@ export function ScanBackdrop({
           <circle cx="200" cy="200" r="55" strokeDasharray="2 6" />
           <path d="M200 0v400M0 200h400" strokeOpacity={ringOpacity * 0.6} />
         </g>
-        <g className="motion-hide animate-sweep" style={{ transformOrigin: "200px 200px" }}>
-          <path d="M200 200 L390 200 A190 190 0 0 0 334 66 Z" fill={`url(#${gradientId})`} />
-        </g>
+        <path d="M200 200 L390 200 A190 190 0 0 0 334 66 Z" fill={`url(#${gradientId})`} />
         <g>
           <circle cx="282" cy="132" r="5" fill="#F2A541" fillOpacity={tone === "alert" ? 0 : 0.95} />
           <circle cx="282" cy="132" r="12" fill="none" stroke={tone === "alert" ? "#0F1B24" : "#F2A541"} strokeOpacity="0.6" />
         </g>
       </svg>
-      {scanLine && (
-        <div className="motion-hide absolute inset-x-0 top-0 h-[10%] animate-scan">
-          <div className={`h-px w-full bg-linear-to-r from-transparent ${tone === "alert" ? "via-ink/30" : "via-signal/55"} to-transparent`} />
-        </div>
-      )}
     </div>
   );
 }

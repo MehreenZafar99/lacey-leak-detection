@@ -116,6 +116,27 @@ export function asCallLine(p: Paragraph): CallLine | null {
   return { label: plainText([...before, p.children[idx]]), after };
 }
 
+export interface SplitCall {
+  lead: string;
+  label: string;
+  after: string;
+}
+
+/** `Full sentence. Call **{{PHONE}}**, rest of the sentence.` shown as three centered lines. */
+export function asSplitCall(p: Paragraph): SplitCall | null {
+  const idx = p.children.findIndex((c) => c.type === "strong" && hasPhone(c.children));
+  if (idx === -1) return null;
+  const before = rawText(p.children.slice(0, idx)).match(/^([\s\S]*[.?!])\s+(call)\s*$/i);
+  const after = rawText(p.children.slice(idx + 1)).match(/^,\s*(\S[\s\S]*)$/);
+  if (!before || !after || hasPhone(p.children.slice(idx + 1))) return null;
+  const rest = after[1].trim();
+  return {
+    lead: before[1].trim(),
+    label: plainText([{ type: "text", value: `${before[2]} ` }, p.children[idx]]),
+    after: rest.charAt(0).toUpperCase() + rest.slice(1),
+  };
+}
+
 export interface HeadingCall {
   before: string;
   label: string;
