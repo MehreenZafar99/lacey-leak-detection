@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileCallBar } from "@/components/MobileCallBar";
@@ -47,11 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer services={services} areas={getAreas()} />
         <MobileCallBar />
-        {/*
-          ANALYTICS: add your analytics or call tracking snippet here, for example
-          with next/script: <Script src="..." strategy="afterInteractive" />.
-          No third party scripts are loaded by default.
-        */}
+        <Analytics />
       </body>
     </html>
   );

@@ -6,6 +6,8 @@ export const SITE = {
   state: "WA",
   domain: "https://waterleakdetectionlaceywa.com",
   address: "Martin Way E, Lacey, WA 98516", // shown in the footer only
+  /** Google Analytics 4 Measurement ID. Loaded only on non-localhost. */
+  gaId: "G-YYWH93SGJE",
 };
 
 export const PHONE_TOKEN = "{{PHONE}}";
