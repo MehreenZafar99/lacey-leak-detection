@@ -4,7 +4,7 @@ export const SITE = {
   phoneHref: "+13600000000",      // tel: format
   city: "Lacey",
   state: "WA",
-  domain: "https://www.waterleakdetectionlaceywa.com",
+  domain: "https://waterleakdetectionlaceywa.com",
   address: "Martin Way E, Lacey, WA 98516", // shown in the footer only
 };
 
