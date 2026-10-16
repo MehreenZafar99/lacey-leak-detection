@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Lacey Leak Detection",
-  phone: "(360) 000-0000",        // display format
-  phoneHref: "+13600000000",      // tel: format
+  phone: "(360) 803-6538",        // display format
+  phoneHref: "+13608036538",      // tel: format
   city: "Lacey",
   state: "WA",
   domain: "https://waterleakdetectionlaceywa.com",

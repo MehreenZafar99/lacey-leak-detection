@@ -5,7 +5,7 @@ type Size = "sm" | "md" | "lg" | "xl";
 type Variant = "alert" | "ink";
 
 interface CallButtonProps {
-  /** Visible text; defaults to "Call (360) 000-0000". */
+  /** Visible text; defaults to "Call (360) 803-6538". */
   label?: string;
   size?: Size;
   variant?: Variant;
