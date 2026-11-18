@@ -145,19 +145,24 @@ export function getAreaPages(): ContentPage[] {
   return getAllPages().filter((p) => p.kind === "area");
 }
 
-/** The 11 services, named after the Services hub cards, ordered as on the home page. */
+/** The 11 services, named after the Services hub cards, ordered as on the hub (then home, if present). */
 export function getServices(): NavLink[] {
   const hub = getPage("/services/");
   const names = new Map<string, string>();
+  const hubOrder: string[] = [];
   for (const n of hub.tree.children) {
     const link = isHeading(n, 3) ? headingLink(n) : null;
-    if (link) names.set(link.url, plainText(link.children));
+    if (link) {
+      names.set(link.url, plainText(link.children));
+      hubOrder.push(link.url);
+    }
   }
   const services = getAllPages().filter((p) => p.kind === "service");
   const homeList = getPage("/")
     .tree.children.map((n) => (n.type === "list" ? asLinkList(n) : null))
     .find((items) => items && items.length === services.length);
-  const order = (homeList ?? []).map((i) => i.url);
+  const homeOrder = (homeList ?? []).map((i) => i.url);
+  const order = homeOrder.length === services.length ? homeOrder : hubOrder;
   const rank = (url: string) => (order.includes(url) ? order.indexOf(url) : order.length);
   return services
     .map((p) => ({ url: p.url, name: names.get(p.url) ?? p.h1 }))

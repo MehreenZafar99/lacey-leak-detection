@@ -4,6 +4,7 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { CallBand } from "./CallBand";
 import { Callout } from "./Callout";
 import { Hero } from "./Hero";
+import { HomeLinkSections } from "./HomeLinkSections";
 import { InfoCard } from "./InfoCard";
 import { JsonLd } from "./JsonLd";
 import { Section } from "./Section";
@@ -71,6 +72,7 @@ export function PageView({ page }: { page: ContentPage }) {
         aside={aside}
         secondary={symptomId ? { href: `#${symptomId}`, label: "See what your clue means" } : undefined}
       />
+      {isHome && <HomeLinkSections />}
       {isService ? (
         <div className="relative">
           {sections}

@@ -68,37 +68,9 @@ Lacey is not a single type of housing, and the leaks follow the homes.
 
 ---
 
-## Leak Detection Services
-
-- [Slab leak detection](/slab-leak-detection-lacey-wa/)
-- [Hidden leak detection in walls, ceilings and floors](/hidden-leak-detection-lacey-wa/)
-- [Water line leak detection](/water-line-leak-detection-lacey-wa/)
-- [Pipe leak detection](/pipe-leak-detection-lacey-wa/)
-- [Emergency leak detection](/emergency-leak-detection-lacey-wa/)
-- [Crawl space leak detection](/crawl-space-leak-detection-lacey-wa/)
-- [Bathroom and shower leak detection](/bathroom-shower-leak-detection-lacey-wa/)
-- [Water heater leak detection](/water-heater-leak-detection-lacey-wa/)
-- [Sprinkler and irrigation leak detection](/sprinkler-irrigation-leak-detection-lacey-wa/)
-- [Pool and spa leak detection](/pool-spa-leak-detection-lacey-wa/)
-- [High water bill leak detection](/high-water-bill-leak-detection-lacey-wa/)
-
-See all of them explained on the [services page](/services/).
-
----
-
 ## Anyone in Lacey Can Call
 
 Homes, rentals, condos, apartment buildings, shops, offices and churches. If there is a pipe and a water meter, we can trace the leak. Landlords and property managers call us when a tenant reports a stain. Business owners call when the water bill does not match how the building is used. The process is the same for everyone.
-
----
-
-## Where We Work in Lacey
-
-We cover the whole city, including:
-
-[Hawks Prairie](/service-areas/hawks-prairie/) · [Meridian Campus](/service-areas/meridian-campus/) · [Jubilee](/service-areas/jubilee/) · [Horizon Pointe](/service-areas/horizon-pointe/) · [Woodland District](/service-areas/woodland-district/) · [Central Lacey](/service-areas/central-lacey/) · [Timberlake](/service-areas/timberlake/) · [Lake Forest](/service-areas/lake-forest/) · [Cantergrove at Long Lake](/service-areas/cantergrove-at-long-lake/) · [Oak Tree](/service-areas/oak-tree/) · [Kensington](/service-areas/kensington/) · [Steilacoom Ridge](/service-areas/steilacoom-ridge/) · [Gateway](/service-areas/gateway/) · [Summerwalk](/service-areas/summerwalk/) · [Silver Hawk](/service-areas/silver-hawk/) · [Nisqually Place](/service-areas/nisqually-place/)
-
-Full list on the [service areas page](/service-areas/).
 
 ---
 
