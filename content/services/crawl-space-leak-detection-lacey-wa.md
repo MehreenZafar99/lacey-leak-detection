@@ -6,7 +6,7 @@ url: /crawl-space-leak-detection-lacey-wa/
 
 # Crawl Space Leak Detection in Lacey, WA
 
-**The crawl space is the most common place for a Lacey leak to hide, and the last place most people look.** We go under the floor, check every line, and find the source.
+**The crawl space is the most common place for a Lacey leak to hide, and the last place most people look.** We go under the floor, check every line, and find the source. Locating the leak is the first step before any crawl space cleanup or drying work begins.
 
 Call **{{PHONE}}** if something smells or feels wrong under your house.
 

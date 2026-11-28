@@ -6,7 +6,7 @@ url: /
 
 # Water Leak Detection in Lacey, WA
 
-**Somewhere in your home, water is going where it should not. We find exactly where, so the fix is one small opening instead of a torn up floor.**
+**Somewhere in your home, water is going where it should not. Professional leak detection finds exactly where, so the fix is one small opening instead of a torn up floor.**
 
 Call **{{PHONE}}** and talk to a real person about what you are seeing.
 

@@ -6,7 +6,7 @@ url: /sprinkler-irrigation-leak-detection-lacey-wa/
 
 # Sprinkler and Irrigation Leak Detection in Lacey, WA
 
-**Irrigation leaks are one of the biggest reasons Lacey water bills jump in summer.** The pipes are buried, the system often runs at night, and a stuck valve can waste water around the clock. We find the leak so you are not paying to water the dirt.
+**Irrigation leaks are one of the biggest reasons Lacey water bills jump in summer.** The pipes are buried, the system often runs at night, and a stuck valve can waste water around the clock. Our irrigation leak detection work finds the stuck valve, cracked line, or broken head so you are not paying to water the dirt.
 
 Call **{{PHONE}}** if your summer bill looks wrong.
 
