@@ -8,6 +8,7 @@ const PRIORITY: Record<string, number> = { home: 1, service: 0.9, area: 0.8, cor
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return getAllPages()
+    .filter((p) => p.url !== "/privacy-policy/" && p.url !== "/terms/")
     .slice()
     .sort((a, b) => PRIORITY[b.kind] - PRIORITY[a.kind] || a.url.localeCompare(b.url))
     .map((p) => ({

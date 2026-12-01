@@ -6,7 +6,7 @@ url: /privacy-policy/
 
 # Privacy Policy
 
-**Last updated: [DATE]**
+**Last updated: December 1, 2026**
 
 This page explains what information is collected when you visit this website or call the phone number listed on it.
 

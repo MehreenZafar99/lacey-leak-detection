@@ -11,10 +11,12 @@ export const OG_IMAGE = {
 
 export function pageMetadata({ title, description, url }: Pick<ContentPage, "title" | "description" | "url">): Metadata {
   const canonical = absoluteUrl(url);
+  const legal = url === "/privacy-policy/" || url === "/terms/";
   return {
     title: { absolute: title },
     description,
     alternates: { canonical },
+    robots: legal ? { index: false, follow: true } : undefined,
     openGraph: {
       title,
       description,

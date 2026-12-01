@@ -6,7 +6,7 @@ url: /terms/
 
 # Terms of Use
 
-**Last updated: [DATE]**
+**Last updated: December 1, 2026**
 
 By using this website, you agree to these terms.
 
