@@ -1,6 +1,6 @@
 ---
 title: Slab Leak Detection in Lacey, WA | Find It Through the Concrete
-meta_description: Warm floor, cracked tile or running water sounds? We locate slab leaks under Lacey, WA homes and buildings through the concrete, so only a small spot gets opened.
+meta_description: Slab leak detection in Lacey, WA. Warm floor or the sound of running water? We locate the leak through the concrete so only a small spot gets opened. Call {{PHONE}}.
 url: /slab-leak-detection-lacey-wa/
 ---
 

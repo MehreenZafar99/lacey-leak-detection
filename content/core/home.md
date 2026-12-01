@@ -1,6 +1,6 @@
 ---
-title: Water Leak Detection in Lacey, WA | Find the Leak Before It Finds You
-meta_description: Hidden water leak in Lacey, WA? We pinpoint leaks in walls, slabs, crawl spaces and buried water lines without tearing your home apart. Call {{PHONE}}.
+title: Leak Detection in Lacey, WA | Water Leak Help
+meta_description: Water leak in Lacey, WA? We find slab, irrigation, crawl space and pipe leaks without tearing the house apart. Call {{PHONE}}.
 url: /
 ---
 
